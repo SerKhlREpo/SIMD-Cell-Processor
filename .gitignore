@@ -1,0 +1,30 @@
+# 1. Ignore everything by default
+*
+
+# 2. Allow Git to traverse into subdirectories
+!*/
+
+# 3. Whitelist the specific files and extensions you want to track
+!.gitignore
+!README.md
+!Makefile
+!ALU.sv
+!assembler.c
+!EX_stage.sv
+!FuncDef.c
+!FuncDef.h
+!ID_stage.sv
+!IF_stage.sv
+!instruction_buffer.sv
+!model.c
+!mux.sv
+!PC.sv
+!processor.sv
+!processor_tb.sv
+!register.sv
+!register_file.sv
+!instruction_set_arch.md
+!Hazard Mitigation.png
+!Block Diagram.png
+!Pipeline Filling.png
+``
