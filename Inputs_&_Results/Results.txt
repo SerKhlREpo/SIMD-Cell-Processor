@@ -1,0 +1,837 @@
+==================== Cycle 0 ====================
+IF     | Next PC:  1
+       | Instr: 0001011101010000000000001
+IF/ID  | Instr: 0000011100000000000000001
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1100000000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 1 ====================
+IF     | Next PC:  2
+       | Instr: 11zzzz0110000000000100011
+IF/ID  | Instr: 0001011101010000000000001
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 0000011100000000000000001
+       | Addrs    -> rd: R1 | rs1: R1 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 2 ====================
+IF     | Next PC:  3
+       | Instr: 0000100000000101000000010
+IF/ID  | Instr: 11zzzz0110000000000100011
+ID     | Forwarding (rs1, rs2, rs3): 100
+ID/EX  | Instr: 0001011101010000000000001
+       | Addrs    -> rd: R1 | rs1: R1 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 100
+EX/WB  | WrEn: 1 | Dest: R1 | Data: 00000000000000000000000000007000
+
+==================== Cycle 3 ====================
+IF     | Next PC:  4
+       | Instr: 0001100100000000000000010
+IF/ID  | Instr: 0000100000000101000000010
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0110000000000100011
+       | Addrs    -> rd: R3 | rs1: R1 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000007000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 100
+EX/WB  | WrEn: 1 | Dest: R1 | Data: 00000000000000000000000075007000
+
+==================== Cycle 4 ====================
+IF     | Next PC:  5
+       | Instr: 11zzzz0110000000001000100
+IF/ID  | Instr: 0001100100000000000000010
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 0000100000000101000000010
+       | Addrs    -> rd: R2 | rs1: R2 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R3 | Data: 75007000750070007500700075007000
+
+==================== Cycle 5 ====================
+IF     | Next PC:  6
+       | Instr: 0010000100000000000000000
+IF/ID  | Instr: 11zzzz0110000000001000100
+ID     | Forwarding (rs1, rs2, rs3): 100
+ID/EX  | Instr: 0001100100000000000000010
+       | Addrs    -> rd: R2 | rs1: R2 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 100
+EX/WB  | WrEn: 1 | Dest: R2 | Data: 00000000000000000000000000008050
+
+==================== Cycle 6 ====================
+IF     | Next PC:  7
+       | Instr: 0011011101010000000000000
+IF/ID  | Instr: 0010000100000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0110000000001000100
+       | Addrs    -> rd: R4 | rs1: R2 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000008050 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 100
+EX/WB  | WrEn: 1 | Dest: R2 | Data: 00000000000000000000000090008050
+
+==================== Cycle 7 ====================
+IF     | Next PC:  8
+       | Instr: 0100100000000101000000000
+IF/ID  | Instr: 0011011101010000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 0010000100000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R4 | Data: 90008050900080509000805090008050
+
+==================== Cycle 8 ====================
+IF     | Next PC:  9
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 0100100000000101000000000
+ID     | Forwarding (rs1, rs2, rs3): 100
+ID/EX  | Instr: 0011011101010000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 100
+EX/WB  | WrEn: 1 | Dest: R0 | Data: 00000000000000000000100000000000
+
+==================== Cycle 9 ====================
+IF     | Next PC: 10
+       | Instr: 0101100100000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 0100100000000101000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000100000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 100
+EX/WB  | WrEn: 1 | Dest: R0 | Data: 00000000000000007500100000000000
+
+==================== Cycle 10 ====================
+IF     | Next PC: 11
+       | Instr: 0110000100000000000000001
+IF/ID  | Instr: 0101100100000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 100
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R0 | Data: 00000000000080507500100000000000
+
+==================== Cycle 11 ====================
+IF     | Next PC: 12
+       | Instr: 0111011100000000000000010
+IF/ID  | Instr: 0110000100000000000000001
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 0101100100000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000080507500100000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 12 ====================
+IF     | Next PC: 13
+       | Instr: 11zzzz0001001000001100101
+IF/ID  | Instr: 0111011100000000000000010
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 0110000100000000000000001
+       | Addrs    -> rd: R1 | rs1: R1 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000075007000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R0 | Data: 00000000900080507500100000000000
+
+==================== Cycle 13 ====================
+IF     | Next PC: 14
+       | Instr: 11zzzz0010001010001100110
+IF/ID  | Instr: 11zzzz0001001000001100101
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 0111011100000000000000010
+       | Addrs    -> rd: R2 | rs1: R2 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000090008050 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R1 | Data: 00001000000000000000000075007000
+
+==================== Cycle 14 ====================
+IF     | Next PC: 15
+       | Instr: 11zzzz0011000000011000111
+IF/ID  | Instr: 11zzzz0010001010001100110
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0001001000001100101
+       | Addrs    -> rd: R5 | rs1: R3 | rs2: R4 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 75007000750070007500700075007000 | rs2: 90008050900080509000805090008050 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R2 | Data: 70000000000000000000000090008050
+
+==================== Cycle 15 ====================
+IF     | Next PC: 16
+       | Instr: 11zzzz0100000110001101000
+IF/ID  | Instr: 11zzzz0011000000011000111
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0010001010001100110
+       | Addrs    -> rd: R6 | rs1: R3 | rs2: R5 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 75007000750070007500700075007000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 010
+EX/WB  | WrEn: 1 | Dest: R5 | Data: 1b0010501b0010501b0010501b001050
+
+==================== Cycle 16 ====================
+IF     | Next PC: 17
+       | Instr: 11zzzz0101010000010001001
+IF/ID  | Instr: 11zzzz0100000110001101000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0011000000011000111
+       | Addrs    -> rd: R7 | rs1: R6 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 100
+EX/WB  | WrEn: 1 | Dest: R6 | Data: 90008050900080509000805090008050
+
+==================== Cycle 17 ====================
+IF     | Next PC: 18
+       | Instr: 11zzzz0111010010010001010
+IF/ID  | Instr: 11zzzz0101010000010001001
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0100000110001101000
+       | Addrs    -> rd: R8 | rs1: R3 | rs2: R3 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 75007000750070007500700075007000 | rs2: 75007000750070007500700075007000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R7 | Data: 00000005000000050000000500000005
+
+==================== Cycle 18 ====================
+IF     | Next PC: 19
+       | Instr: 11zzzz1000010100010001011
+IF/ID  | Instr: 11zzzz0111010010010001010
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0101010000010001001
+       | Addrs    -> rd: R9 | rs1: R4 | rs2: R8 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 90008050900080509000805090008050 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 010
+EX/WB  | WrEn: 1 | Dest: R8 | Data: 7fff7fff7fff7fff7fff7fff7fff7fff
+
+==================== Cycle 19 ====================
+IF     | Next PC: 20
+       | Instr: 11zzzz1111001000001101100
+IF/ID  | Instr: 11zzzz1000010100010001011
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0111010010010001010
+       | Addrs    -> rd: R10 | rs1: R4 | rs2: R9 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 90008050900080509000805090008050 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 010
+EX/WB  | WrEn: 1 | Dest: R9 | Data: 10000050100000501000005010000050
+
+==================== Cycle 20 ====================
+IF     | Next PC: 21
+       | Instr: 11zzzz1101001000110001101
+IF/ID  | Instr: 11zzzz1111001000001101100
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz1000010100010001011
+       | Addrs    -> rd: R11 | rs1: R4 | rs2: R10 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 90008050900080509000805090008050 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 010
+EX/WB  | WrEn: 1 | Dest: R10 | Data: 10000050100000501000005010000050
+
+==================== Cycle 21 ====================
+IF     | Next PC: 22
+       | Instr: 1000000011011010110101110
+IF/ID  | Instr: 11zzzz1101001000110001101
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz1111001000001101100
+       | Addrs    -> rd: R12 | rs1: R3 | rs2: R4 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 75007000750070007500700075007000 | rs2: 90008050900080509000805090008050 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R11 | Data: 90008050900080509000805090008050
+
+==================== Cycle 22 ====================
+IF     | Next PC: 23
+       | Instr: 1000100011011100111001111
+IF/ID  | Instr: 1000000011011010110101110
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz1101001000110001101
+       | Addrs    -> rd: R13 | rs1: R12 | rs2: R4 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 90008050900080509000805090008050 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 100
+EX/WB  | WrEn: 1 | Dest: R12 | Data: 80008000800080008000800080008000
+
+==================== Cycle 23 ====================
+IF     | Next PC: 24
+       | Instr: 1001000011011110110010000
+IF/ID  | Instr: 1000100011011100111001111
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1000000011011010110101110
+       | Addrs    -> rd: R14 | rs1: R13 | rs2: R13 | rs3: R3
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3: Yes 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 75007000750070007500700075007000
+EX     | Forwarding (rs1, rs2, rs3): 110
+EX/WB  | WrEn: 1 | Dest: R13 | Data: 80008000800080008000800080008000
+
+==================== Cycle 24 ====================
+IF     | Next PC: 25
+       | Instr: 1001100011100000110010001
+IF/ID  | Instr: 1001000011011110110010000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1000100011011100111001111
+       | Addrs    -> rd: R15 | rs1: R14 | rs2: R14 | rs3: R3
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3: Yes 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 75007000750070007500700075007000
+EX     | Forwarding (rs1, rs2, rs3): 110
+EX/WB  | WrEn: 1 | Dest: R14 | Data: 80000000800000008000000080000000
+
+==================== Cycle 25 ====================
+IF     | Next PC: 26
+       | Instr: 1010001110000110111010010
+IF/ID  | Instr: 1001100011100000110010001
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1001000011011110110010000
+       | Addrs    -> rd: R16 | rs1: R12 | rs2: R15 | rs3: R3
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3: Yes 
+       | Data     -> rs1: 80008000800080008000800080008000 | rs2: 00000000000000000000000000000000 | rs3: 75007000750070007500700075007000
+EX     | Forwarding (rs1, rs2, rs3): 010
+EX/WB  | WrEn: 1 | Dest: R15 | Data: 80000000800000008000000080000000
+
+==================== Cycle 26 ====================
+IF     | Next PC: 27
+       | Instr: 1010110010001001001010011
+IF/ID  | Instr: 1010001110000110111010010
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1001100011100000110010001
+       | Addrs    -> rd: R17 | rs1: R12 | rs2: R16 | rs3: R3
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3: Yes 
+       | Data     -> rs1: 80008000800080008000800080008000 | rs2: 00000000000000000000000000000000 | rs3: 75007000750070007500700075007000
+EX     | Forwarding (rs1, rs2, rs3): 010
+EX/WB  | WrEn: 1 | Dest: R16 | Data: 80008000800080008000800080008000
+
+==================== Cycle 27 ====================
+IF     | Next PC: 28
+       | Instr: 1011001110000110110010100
+IF/ID  | Instr: 1010110010001001001010011
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1010001110000110111010010
+       | Addrs    -> rd: R18 | rs1: R14 | rs2: R3 | rs3: R14
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3: Yes 
+       | Data     -> rs1: 80000000800000008000000080000000 | rs2: 75007000750070007500700075007000 | rs3: 80000000800000008000000080000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R17 | Data: ba808000ba808000ba808000ba808000
+
+==================== Cycle 28 ====================
+IF     | Next PC: 29
+       | Instr: 1011110100001000110001100
+IF/ID  | Instr: 1011001110000110110010100
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1010110010001001001010011
+       | Addrs    -> rd: R19 | rs1: R18 | rs2: R4 | rs3: R18
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3: Yes 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 90008050900080509000805090008050 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 101
+EX/WB  | WrEn: 1 | Dest: R18 | Data: 80000000000000008000000000000000
+
+==================== Cycle 29 ====================
+IF     | Next PC: 30
+       | Instr: 11zzzz1001001000001110110
+IF/ID  | Instr: 1011110100001000110001100
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1011001110000110110010100
+       | Addrs    -> rd: R20 | rs1: R12 | rs2: R3 | rs3: R14
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3: Yes 
+       | Data     -> rs1: 80008000800080008000800080008000 | rs2: 75007000750070007500700075007000 | rs3: 80000000800000008000000080000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R19 | Data: b7ffbfd800000000b7ffbfd800000000
+
+==================== Cycle 30 ====================
+IF     | Next PC: 31
+       | Instr: 11zzzz1010111111011010111
+IF/ID  | Instr: 11zzzz1001001000001110110
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1011110100001000110001100
+       | Addrs    -> rd: R12 | rs1: R12 | rs2: R4 | rs3: R20
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3: Yes 
+       | Data     -> rs1: 80008000800080008000800080008000 | rs2: 90008050900080509000805090008050 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 001
+EX/WB  | WrEn: 1 | Dest: R20 | Data: ba80b80080008000ba80b80080008000
+
+==================== Cycle 31 ====================
+IF     | Next PC: 32
+       | Instr: 11zzzz1011101110010011010
+IF/ID  | Instr: 11zzzz1010111111011010111
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz1001001000001110110
+       | Addrs    -> rd: R22 | rs1: R3 | rs2: R4 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 75007000750070007500700075007000 | rs2: 90008050900080509000805090008050 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R12 | Data: 80000000000000008000000000000000
+
+==================== Cycle 32 ====================
+IF     | Next PC: 33
+       | Instr: 11zzzz1100000000000011010
+IF/ID  | Instr: 11zzzz1011101110010011010
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz1010111111011010111
+       | Addrs    -> rd: R23 | rs1: R22 | rs2: R31 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 100
+EX/WB  | WrEn: 1 | Dest: R22 | Data: 38230000382300003823000038230000
+
+==================== Cycle 33 ====================
+IF     | Next PC: 34
+       | Instr: 11zzzz1110110100001111011
+IF/ID  | Instr: 11zzzz1100000000000011010
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz1011101110010011010
+       | Addrs    -> rd: R26 | rs1: R4 | rs2: R23 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 90008050900080509000805090008050 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 010
+EX/WB  | WrEn: 1 | Dest: R23 | Data: 00000000000000000000000000000000
+
+==================== Cycle 34 ====================
+IF     | Next PC: 35
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz1110110100001111011
+ID     | Forwarding (rs1, rs2, rs3): 010
+ID/EX  | Instr: 11zzzz1100000000000011010
+       | Addrs    -> rd: R26 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000900080507500100000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R26 | Data: 90008050900080509000805090008050
+
+==================== Cycle 35 ====================
+IF     | Next PC: 36
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz1110110100001111011
+       | Addrs    -> rd: R27 | rs1: R3 | rs2: R26 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2: Yes | rs3:  No 
+       | Data     -> rs1: 75007000750070007500700075007000 | rs2: 90008050900080509000805090008050 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 010
+EX/WB  | WrEn: 1 | Dest: R26 | Data: 00000020000000000000000100000020
+
+==================== Cycle 36 ====================
+IF     | Next PC: 37
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R27 | Data: 8aff90208aff90008aff90018aff9020
+
+==================== Cycle 37 ====================
+IF     | Next PC: 38
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 38 ====================
+IF     | Next PC: 39
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 39 ====================
+IF     | Next PC: 40
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 40 ====================
+IF     | Next PC: 41
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 41 ====================
+IF     | Next PC: 42
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 42 ====================
+IF     | Next PC: 43
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 43 ====================
+IF     | Next PC: 44
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 44 ====================
+IF     | Next PC: 45
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 45 ====================
+IF     | Next PC: 46
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 46 ====================
+IF     | Next PC: 47
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 47 ====================
+IF     | Next PC: 48
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 48 ====================
+IF     | Next PC: 49
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 49 ====================
+IF     | Next PC: 50
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 50 ====================
+IF     | Next PC: 51
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 51 ====================
+IF     | Next PC: 52
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 52 ====================
+IF     | Next PC: 53
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 53 ====================
+IF     | Next PC: 54
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 54 ====================
+IF     | Next PC: 55
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 55 ====================
+IF     | Next PC: 56
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 56 ====================
+IF     | Next PC: 57
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 57 ====================
+IF     | Next PC: 58
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 58 ====================
+IF     | Next PC: 59
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 59 ====================
+IF     | Next PC: 60
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 60 ====================
+IF     | Next PC: 61
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 61 ====================
+IF     | Next PC: 62
+       | Instr: 11zzzz0000000000000000000
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 62 ====================
+IF     | Next PC: 63
+       | Instr: 0000011100000000000000001
+IF/ID  | Instr: 11zzzz0000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 63 ====================
+IF     | Next PC:  0
+       | Instr: 0000011100000000000000001
+IF/ID  | Instr: 0000011100000000000000001
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 11zzzz0000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 64 ====================
+IF     | Next PC:  0
+       | Instr: 0000011100000000000000001
+IF/ID  | Instr: 1100000000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 0000011100000000000000001
+       | Addrs    -> rd: R1 | rs1: R1 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1: Yes | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00001000000000000000000075007000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+==================== Cycle 65 ====================
+IF     | Next PC:  0
+       | Instr: 0000011100000000000000001
+IF/ID  | Instr: 1100000000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1100000000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 1 | Dest: R1 | Data: 00001000000000000000000075007000
+
+==================== Cycle 66 ====================
+IF     | Next PC:  0
+       | Instr: 0000011100000000000000001
+IF/ID  | Instr: 1100000000000000000000000
+ID     | Forwarding (rs1, rs2, rs3): 000
+ID/EX  | Instr: 1100000000000000000000000
+       | Addrs    -> rd: R0 | rs1: R0 | rs2: R0 | rs3: R0
+       | Reg Read -> rs1:  No | rs2:  No | rs3:  No 
+       | Data     -> rs1: 00000000000000000000000000000000 | rs2: 00000000000000000000000000000000 | rs3: 00000000000000000000000000000000
+EX     | Forwarding (rs1, rs2, rs3): 000
+EX/WB  | WrEn: 0 | Dest: R0 | Data: 00000000000000000000000000000000
+
+================ Final Register File ================
+R 0: 00000000900080507500100000000000
+R 1: 00001000000000000000000075007000
+R 2: 70000000000000000000000090008050
+R 3: 75007000750070007500700075007000
+R 4: 90008050900080509000805090008050
+R 5: 1b0010501b0010501b0010501b001050
+R 6: 90008050900080509000805090008050
+R 7: 00000005000000050000000500000005
+R 8: 7fff7fff7fff7fff7fff7fff7fff7fff
+R 9: 10000050100000501000005010000050
+R10: 10000050100000501000005010000050
+R11: 90008050900080509000805090008050
+R12: 80000000000000008000000000000000
+R13: 80008000800080008000800080008000
+R14: 80000000800000008000000080000000
+R15: 80000000800000008000000080000000
+R16: 80008000800080008000800080008000
+R17: ba808000ba808000ba808000ba808000
+R18: 80000000000000008000000000000000
+R19: b7ffbfd800000000b7ffbfd800000000
+R20: ba80b80080008000ba80b80080008000
+R21: 00000000000000000000000000000000
+R22: 38230000382300003823000038230000
+R23: 00000000000000000000000000000000
+R24: 00000000000000000000000000000000
+R25: 00000000000000000000000000000000
+R26: 00000020000000000000000100000020
+R27: 8aff90208aff90008aff90018aff9020
+R28: 00000000000000000000000000000000
+R29: 00000000000000000000000000000000
+R30: 00000000000000000000000000000000
+R31: 00000000000000000000000000000000
